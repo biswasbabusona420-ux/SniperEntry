@@ -133,6 +133,20 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22D3EE,#F472B6);animation:load .9s ease-out forwards}
 @keyframes load{to{width:100%}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.card{opacity:1;transform:none}}
+
+.card:nth-child(6){animation-delay:1.65s}
+.cbox{position:relative;border-radius:18px;overflow:hidden;padding:1.5px;background:conic-gradient(from 0deg,rgba(34,211,238,.8),rgba(167,139,250,.25),rgba(244,114,182,.8),rgba(251,191,36,.25),rgba(34,211,238,.8));box-shadow:0 0 36px -10px rgba(124,58,237,.9),0 0 60px -20px rgba(34,211,238,.6)}
+.cin{position:relative;border-radius:17px;overflow:hidden;background:#12093A}
+.cin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(124,58,237,.14),transparent 30%,transparent 70%,rgba(6,182,212,.12))}
+#gchart{position:relative;z-index:1;height:min(60vh,430px);min-height:330px}
+.live{position:absolute;right:10px;top:10px;z-index:4;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-family:'Space Grotesk';font-size:10px;font-weight:700;letter-spacing:.2em;color:#6EE7B7;background:rgba(2,6,23,.75);border:1px solid rgba(52,211,153,.4);pointer-events:none}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:pulse 1.6s infinite}
+.cd{position:absolute;right:10px;bottom:34px;z-index:4;padding:4px 9px;border-radius:8px;font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:#FDE68A;background:rgba(2,6,23,.8);border:1px solid rgba(251,191,36,.45);box-shadow:0 0 14px -4px rgba(251,191,36,.7);pointer-events:none;font-variant-numeric:tabular-nums}
+.gl{font-size:10px;font-weight:700;letter-spacing:.2em;color:#94A3B8;margin:14px 0 8px}
+.pills.p2{grid-template-columns:repeat(2,1fr)}
+.pills .pill{color:#CBD5E1}
+.gmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gmeta span{font-family:'JetBrains Mono';font-size:11px;font-weight:700;padding:6px 10px;border-radius:10px;background:rgba(4,2,16,.7);border:1px solid rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -175,6 +189,22 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
  <div id="info"></div>
 </section>
 
+<section class="card">
+ <h2 class="h2"><b>04</b><span>LIVE CHART · XAUUSD</span></h2>
+ <div class="gl" style="margin-top:0">TIMEFRAME</div>
+ <div class="pills p2" data-k="tf" style="margin-bottom:12px"><button class="pill active" data-v="1"><div class="v">1 MIN</div></button><button class="pill" data-v="5"><div class="v">5 MIN</div></button></div>
+ <div class="cbox"><div class="cin"><span class="live">LIVE · XAUUSD</span><span id="gcd" class="cd">CLOSES IN --:--</span><div id="gchart"></div></div></div>
+ <div class="gl">SIDE</div>
+ <div class="pills p2" data-k="side"><button class="pill active" data-v="buy"><div class="v">BUY</div></button><button class="pill" data-v="sell"><div class="v">SELL</div></button></div>
+ <div class="gl">ENTRY</div>
+ <div class="pills p2" data-k="e"><button class="pill active" data-v="1"><div class="v">ENTRY 1</div></button><button class="pill" data-v="2"><div class="v">ENTRY 2</div></button></div>
+ <div class="gl">STOP LOSS</div>
+ <div class="pills p2" data-k="sl"><button class="pill active" data-v="1"><div class="v">SL 1</div></button><button class="pill" data-v="2"><div class="v">SL 2</div></button></div>
+ <label style="margin-top:14px">TAKE PROFIT RATIO (1 : X)<div class="field hi"><i>1:</i><input id="grr" class="inp" type="number" step="any" min="0" inputmode="decimal" value="8"></div></label>
+ <div id="gmeta" class="gmeta"></div>
+ <p class="note">Use the live chart above to read the market price, then enter your High and Low in the calculator. Your Entry, SL and TP appear here. Pick 1 or 5 minute candles above the chart.</p>
+</section>
+
 <footer><p>DISCIPLINE • PATIENCE • CONSISTENCY</p><p>SNIPER ENTRY • Personal calculator</p><p class="by">Created by BABUSONA_4X</p></footer>
 </main>
 <div id="toast"></div>
@@ -193,8 +223,8 @@ $('info').insertAdjacentHTML('beforeend',`<div class="irow"><span>${name}</span>
 for(const [v,t] of [[0.236,'Tight'],[0.382,'Normal'],[0.5,'Safe'],[0.618,'Wider']])
 $('pills').insertAdjacentHTML('beforeend',`<button data-f="${v}" class="pill"><div class="v">${v.toFixed(3)}</div><div class="t">${t}</div></button>`);
 
-function clearOut(){document.querySelectorAll('.out').forEach(e=>e.textContent='—')}
-function mark(){document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active',+p.dataset.f===f||+p.dataset.f===0.618));$('bs1f').textContent=`FL - (FR × ${f.toFixed(3)})`;$('ss1f').textContent=`FH + (FR × ${f.toFixed(3)})`}
+function clearOut(){document.querySelectorAll('.out').forEach(e=>e.textContent='—');window.chartUpdate&&chartUpdate()}
+function mark(){document.querySelectorAll('#pills .pill').forEach(p=>p.classList.toggle('active',+p.dataset.f===f||+p.dataset.f===0.618));$('bs1f').textContent=`FL - (FR × ${f.toFixed(3)})`;$('ss1f').textContent=`FH + (FR × ${f.toFixed(3)})`}
 function calc(){
 $('err').classList.remove('show');
 const H=parseFloat($('h').value),L=parseFloat($('l').value);
@@ -205,6 +235,7 @@ const v={b1:PL-SR*0.79,b2:PL-FR*1.272,bs1:FL-FR*f,bs2:FL-FR*0.618,s1:PH+SR*0.79,
 for(const k in v)$(k).textContent=v[k].toFixed(3);
 $('R').textContent=R.toFixed(3);
 for(const [k,x] of Object.entries({SR,FR,PL,FL,PH,FH}))$(k).textContent=x.toFixed(4);
+window.chartUpdate&&chartUpdate();
 }
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),1700)}
 function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}
@@ -241,6 +272,37 @@ function draw(){const W=innerWidth,H=innerHeight;x.clearRect(0,0,W,H);
  x.globalAlpha=1}
 function loop(){t+=.5;draw();requestAnimationFrame(loop)}
 still?draw():loop()})();
+</script>
+<script>
+(()=>{
+const g=id=>document.getElementById(id);
+const S={side:'buy',e:'1',sl:'1',tf:'1'};
+function widget(host,src,cfg,css){host.innerHTML='';
+ const w=document.createElement('div');w.className='tradingview-widget-container';w.style.cssText=css;
+ const inner=document.createElement('div');inner.className='tradingview-widget-container__widget';inner.style.cssText=css;
+ w.appendChild(inner);const sc=document.createElement('script');sc.async=true;
+ sc.src='https://s3.tradingview.com/external-embedding/'+src;sc.innerHTML=JSON.stringify(cfg);w.appendChild(sc);host.appendChild(w)}
+function mountChart(){widget(g('gchart'),'embed-widget-advanced-chart.js',{autosize:true,symbol:'OANDA:XAUUSD',interval:S.tf,timezone:'Etc/UTC',theme:'dark',style:'1',locale:'en',
+ backgroundColor:'#12093A',gridColor:'rgba(167,139,250,0.16)',allow_symbol_change:false,hide_side_toolbar:true,hide_top_toolbar:true,
+ hide_legend:false,hide_volume:true,withdateranges:false,save_image:false,calendar:false,details:false,hotlist:false,studies:[],support_host:'https://www.tradingview.com'},'height:100%;width:100%')}
+mountChart();
+function tick(){const step=(+S.tf)*60,now=Math.floor(Date.now()/1000),left=step-(now%step),m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');
+ g('gcd').textContent='CLOSES IN '+m+':'+s}
+tick();setInterval(tick,1000);
+
+const num=id=>parseFloat(g(id).textContent);
+function update(){
+ const b=S.side==='buy',e=num((b?'b':'s')+S.e),s=num((b?'bs':'ss')+S.sl),rr=parseFloat(g('grr').value);
+ if(!isFinite(e)||!isFinite(s)||e===s){g('gmeta').innerHTML='';return}
+ const t=isFinite(rr)&&rr>0?e+(e-s)*rr:null;
+ g('gmeta').innerHTML=`<span style="color:#67E8F9">ENTRY ${e.toFixed(3)}</span><span style="color:#FDA4AF">SL ${s.toFixed(3)}</span>`+(t!=null?`<span style="color:#6EE7B7">TP ${t.toFixed(3)}</span>`:'')}
+window.chartUpdate=update;
+document.querySelectorAll('.pills[data-k]').forEach(p=>p.addEventListener('click',ev=>{
+ const b=ev.target.closest('.pill');if(!b)return;
+ p.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');S[p.dataset.k]=b.dataset.v;if(p.dataset.k==='tf')mountChart();update()}));
+g('grr').addEventListener('input',update);
+update();
+})();
 </script>
 </body>
 </html>
