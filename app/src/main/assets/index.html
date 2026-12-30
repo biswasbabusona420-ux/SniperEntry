@@ -15,19 +15,19 @@ html{scroll-behavior:smooth}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#04020C;color:#F1F5F9;min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 button,input{font:inherit;color:inherit;border:0;background:none}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-.mesh{position:fixed;inset:0;z-index:-3;background:
- radial-gradient(60vmax 60vmax at 10% 0%,rgba(124,58,237,.55),transparent 60%),
- radial-gradient(55vmax 55vmax at 100% 30%,rgba(6,182,212,.4),transparent 60%),
- radial-gradient(60vmax 60vmax at 0% 100%,rgba(219,39,119,.4),transparent 60%),
- #04020C;background-size:140% 140%;animation:mesh 18s ease-in-out infinite alternate}
-@keyframes mesh{0%{background-position:0 0}100%{background-position:100% 100%}}
+.mesh{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#04020C}
+.mesh::before{content:"";position:absolute;inset:-25%;background:
+ radial-gradient(60vmax 60vmax at 20% 15%,rgba(124,58,237,.55),transparent 60%),
+ radial-gradient(55vmax 55vmax at 85% 40%,rgba(6,182,212,.4),transparent 60%),
+ radial-gradient(60vmax 60vmax at 15% 90%,rgba(219,39,119,.4),transparent 60%);animation:meshmove 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes meshmove{to{transform:translate3d(6%,5%,0) scale(1.08)}}
 .grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
  background-image:linear-gradient(rgba(167,139,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.07) 1px,transparent 1px);
- background-size:38px 38px;-webkit-mask-image:radial-gradient(circle at 50% 25%,#000,transparent 78%);mask-image:radial-gradient(circle at 50% 25%,#000,transparent 78%);animation:gridmove 12s linear infinite}
-@keyframes gridmove{to{background-position:0 38px,38px 0}}
-.beam{position:fixed;left:0;right:0;height:140px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(34,211,238,.08),transparent);animation:scan 9s linear infinite}
-@keyframes scan{from{top:-160px}to{top:100%}}
+ background-size:38px 38px;-webkit-mask-image:radial-gradient(circle at 50% 25%,#000,transparent 78%);mask-image:radial-gradient(circle at 50% 25%,#000,transparent 78%)}
+.beam{position:fixed;left:0;right:0;top:0;height:140px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(34,211,238,.08),transparent);animation:scan 9s linear infinite;will-change:transform}
+@keyframes scan{from{transform:translate3d(0,-160px,0)}to{transform:translate3d(0,100vh,0)}}
 .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+body.cv .mesh::before,body.cv .beam,body.cv .ticker div,body.cv .logo .ring,body.cv .grad,body.cv #calc{animation-play-state:paused}
 
 .wrap{position:relative;z-index:1;max-width:470px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:16px}
 .card{position:relative;border-radius:26px;padding:22px;
@@ -47,7 +47,7 @@ button,input{font:inherit;color:inherit;border:0;background:none}
 .title{font-family:'Space Grotesk';font-weight:700;font-size:40px;line-height:1;letter-spacing:.02em;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}
 .title .w1 span{display:inline-block;opacity:0;transform:translateY(24px) rotateX(-70deg);animation:letter .7s cubic-bezier(.2,.9,.2,1) forwards;text-shadow:0 0 26px rgba(167,139,250,.7)}
 @keyframes letter{to{opacity:1;transform:none}}
-.grad{background:linear-gradient(90deg,#22D3EE,#A78BFA,#F472B6,#FBBF24,#22D3EE);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 14px rgba(244,114,182,.55))}
+.grad{background:linear-gradient(90deg,#22D3EE,#A78BFA,#F472B6,#FBBF24,#22D3EE);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
 @keyframes flow{to{background-position:300% 0}}
 .tag{font-size:11px;letter-spacing:.3em;color:#94A3B8;margin-top:12px;font-weight:600}
 .h2{font-family:'Space Grotesk';font-size:14px;font-weight:700;letter-spacing:.22em;display:flex;align-items:center;gap:10px;margin-bottom:16px}
@@ -57,7 +57,7 @@ button,input{font:inherit;color:inherit;border:0;background:none}
 
 .hrow{display:flex;justify-content:space-between;align-items:center}
 .logo{position:relative;width:62px;height:62px;flex:none}
-.logo .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#22D3EE,#A78BFA,#F472B6,#FBBF24,#22D3EE);animation:spin 5s linear infinite;-webkit-mask:radial-gradient(circle,transparent 56%,#000 58%);mask:radial-gradient(circle,transparent 56%,#000 58%);filter:drop-shadow(0 0 10px rgba(167,139,250,.8))}
+.logo .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#22D3EE,#A78BFA,#F472B6,#FBBF24,#22D3EE);animation:spin 5s linear infinite;-webkit-mask:radial-gradient(circle,transparent 56%,#000 58%);mask:radial-gradient(circle,transparent 56%,#000 58%)}
 .logo .ring.r2{inset:9px;animation-direction:reverse;animation-duration:3.4s;opacity:.7}
 .logo::after{content:"";position:absolute;inset:25px;border-radius:50%;background:var(--am);box-shadow:0 0 18px var(--am);animation:pulse 2s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -135,7 +135,8 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.card{opacity:1;transform:none}}
 
 .card:nth-child(6){animation-delay:1.65s}
-.cbox{position:relative;border-radius:18px;overflow:hidden;padding:1.5px;background:conic-gradient(from 0deg,rgba(34,211,238,.8),rgba(167,139,250,.25),rgba(244,114,182,.8),rgba(251,191,36,.25),rgba(34,211,238,.8));box-shadow:0 0 36px -10px rgba(124,58,237,.9),0 0 60px -20px rgba(34,211,238,.6)}
+.card:nth-child(7){animation-delay:1.8s}
+.cbox{position:relative;border-radius:18px;overflow:hidden;padding:1.5px;background:conic-gradient(from 0deg,rgba(34,211,238,.8),rgba(167,139,250,.25),rgba(244,114,182,.8),rgba(251,191,36,.25),rgba(34,211,238,.8));box-shadow:0 0 28px -12px rgba(124,58,237,.8)}
 .cin{position:relative;border-radius:17px;overflow:hidden;background:#12093A}
 .cin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(124,58,237,.14),transparent 30%,transparent 70%,rgba(6,182,212,.12))}
 #gchart{position:relative;z-index:1;height:min(60vh,430px);min-height:330px}
@@ -147,6 +148,8 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 .pills .pill{color:#CBD5E1}
 .gmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .gmeta span{font-family:'JetBrains Mono';font-size:11px;font-weight:700;padding:6px 10px;border-radius:10px;background:rgba(4,2,16,.7);border:1px solid rgba(255,255,255,.08)}
+.rbox{margin-top:16px;padding:16px;border-radius:18px;text-align:center;background:rgba(4,2,16,.7);border:1px solid rgba(251,191,36,.35);box-shadow:0 0 24px -8px rgba(251,191,36,.6)}
+.rl{font-size:10px;letter-spacing:.24em;color:#94A3B8;font-weight:700;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -189,7 +192,7 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
  <div id="info"></div>
 </section>
 
-<section class="card">
+<section class="card" id="chartCard">
  <h2 class="h2"><b>04</b><span>LIVE CHART · XAUUSD</span></h2>
  <div class="gl" style="margin-top:0">TIMEFRAME</div>
  <div class="pills p2" data-k="tf" style="margin-bottom:12px"><button class="pill active" data-v="1"><div class="v">1 MIN</div></button><button class="pill" data-v="5"><div class="v">5 MIN</div></button></div>
@@ -203,6 +206,16 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
  <label style="margin-top:14px">TAKE PROFIT RATIO (1 : X)<div class="field hi"><i>1:</i><input id="grr" class="inp" type="number" step="any" min="0" inputmode="decimal" value="8"></div></label>
  <div id="gmeta" class="gmeta"></div>
  <p class="note">Use the live chart above to read the market price, then enter your High and Low in the calculator. Your Entry, SL and TP appear here. Pick 1 or 5 minute candles above the chart.</p>
+</section>
+
+<section class="card">
+ <h2 class="h2"><b>05</b><span>ACCOUNT &amp; RISK</span></h2>
+ <label>ACCOUNT BALANCE ($)<div class="field hi"><i>$</i><input id="rbal" class="inp" type="number" step="any" inputmode="decimal" value="10000"></div></label>
+ <label>RISK PER TRADE ($)<div class="field lo"><i>$</i><input id="rrisk" class="inp" type="number" step="any" inputmode="decimal" value="200"></div></label>
+ <label>$ PER 1.00 PRICE MOVE / 1 LOT<div class="field hi"><i>$</i><input id="rpv" class="inp" type="number" step="any" inputmode="decimal" value="100"></div></label>
+ <label>LOT STEP<div class="field hi"><i>#</i><input id="rstep" class="inp" type="number" step="any" inputmode="decimal" value="0.01"></div></label>
+ <div class="rbox"><div class="rl">LOT SIZE</div><div id="rlot" class="out c-sl1" style="font-size:32px">—</div><div id="rsub" class="gmeta" style="justify-content:center"></div></div>
+ <p class="note">Uses the side, entry and SL selected in the chart card above. Lot = Risk $ ÷ (|Entry − SL| × $ per 1.00 move), rounded down to the lot step.</p>
 </section>
 
 <footer><p>DISCIPLINE • PATIENCE • CONSISTENCY</p><p>SNIPER ENTRY • Personal calculator</p><p class="by">Created by BABUSONA_4X</p></footer>
@@ -258,20 +271,22 @@ addEventListener('load',()=>setTimeout(()=>$('splash').classList.add('hide'),100
 </script>
 <script>
 (()=>{const c=$('bg'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let t=0,P=[];
-function size(){const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:42},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,v:Math.random()*.4+.1,h:[190,265,330,45][Math.floor(Math.random()*4)]}))}
-size();addEventListener('resize',()=>{size();if(still)draw()});
+let t=0,P=[],run=!still,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,1.5);c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:24},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,v:Math.random()*.4+.1,h:[190,265,330,45][Math.floor(Math.random()*4)]}))}
+size();addEventListener('resize',()=>{size();draw()});
 function draw(){const W=innerWidth,H=innerHeight;x.clearRect(0,0,W,H);
  x.globalAlpha=.3;
- for(let i=-1;i<W/18+1;i++){const n=i+Math.floor(t/18),y=H*.58+Math.sin(n*.35)*90+Math.sin(n*.13)*130,h=18+Math.abs(Math.sin(n*2.3))*46,X=i*18-t%18,up=Math.sin(n*1.7)>0;
-  x.fillStyle=x.strokeStyle=up?'#34D399':'#FB7185';x.beginPath();x.moveTo(X+5,y-h);x.lineTo(X+5,y+h);x.stroke();x.fillRect(X,y-h/2,10,h)}
- x.globalAlpha=.9;x.lineWidth=2;x.shadowBlur=14;x.shadowColor='#22D3EE';
+ for(let i=-1;i<W/24+1;i++){const n=i+Math.floor(t/24),y=H*.58+Math.sin(n*.47)*90+Math.sin(n*.17)*130,h=18+Math.abs(Math.sin(n*2.3))*46,X=i*24-t%24,up=Math.sin(n*1.7)>0;
+  x.fillStyle=x.strokeStyle=up?'#34D399':'#FB7185';x.beginPath();x.moveTo(X+6,y-h);x.lineTo(X+6,y+h);x.stroke();x.fillRect(X,y-h/2,12,h)}
+ x.globalAlpha=.9;x.lineWidth=2;
  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#22D3EE');g.addColorStop(.5,'#A78BFA');g.addColorStop(1,'#F472B6');x.strokeStyle=g;x.beginPath();
- for(let i=0;i<=W;i+=6){const n=(i+t)/18,y=H*.58+Math.sin(n*.35)*90+Math.sin(n*.13)*130;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();x.shadowBlur=0;
+ for(let i=0;i<=W;i+=10){const n=(i+t)/24,y=H*.58+Math.sin(n*.47)*90+Math.sin(n*.17)*130;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
  for(const p of P){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.globalAlpha=.55;x.fillStyle=`hsl(${p.h} 90% 70%)`;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
  x.globalAlpha=1}
-function loop(){t+=.5;draw();requestAnimationFrame(loop)}
-still?draw():loop()})();
+function loop(ts){if(!run)return;if(ts-last>=40){t+=(ts-(last||ts))*.03;last=ts;draw()}requestAnimationFrame(loop)}
+window.setBg=on=>{if(still)return;if(on&&!run){run=true;last=0;requestAnimationFrame(loop)}else if(!on)run=false};
+document.addEventListener('visibilitychange',()=>setBg(!document.hidden&&!document.body.classList.contains('cv')));
+draw();if(run)requestAnimationFrame(loop)})();
 </script>
 <script>
 (()=>{
@@ -290,17 +305,33 @@ function tick(){const step=(+S.tf)*60,now=Math.floor(Date.now()/1000),left=step-
  g('gcd').textContent='CLOSES IN '+m+':'+s}
 tick();setInterval(tick,1000);
 
+const RID=['rbal','rrisk','rpv','rstep'];
+try{const sv=JSON.parse(localStorage.getItem('sniper_risk'))||{};RID.forEach(i=>{if(sv[i]!=null)g(i).value=sv[i]})}catch(e){}
+function saveRisk(){try{const o={};RID.forEach(i=>o[i]=g(i).value);localStorage.setItem('sniper_risk',JSON.stringify(o))}catch(e){}}
 const num=id=>parseFloat(g(id).textContent);
+const val=id=>parseFloat(g(id).value);
+function risk(e,s,t){
+ const bal=val('rbal'),rk=val('rrisk'),pv=val('rpv'),st=val('rstep'),dist=Math.abs(e-s);
+ const L=g('rlot'),R=g('rsub');
+ if(![rk,pv,st].every(x=>isFinite(x)&&x>0)){L.textContent='—';R.innerHTML='<span>Enter risk, $ per move and lot step</span>';return}
+ let lots=Math.floor(rk/(dist*pv)/st+1e-9)*st;lots=Math.round(lots*1e6)/1e6;
+ if(lots<st){L.textContent='—';R.innerHTML='<span style="color:#FDA4AF">Risk too small for the minimum lot ('+st+')</span>';return}
+ const d=(String(st).split('.')[1]||'').length,act=lots*dist*pv,pct=isFinite(bal)&&bal>0?act/bal*100:null,rew=t!=null?lots*Math.abs(t-e)*pv:null;
+ L.textContent=lots.toFixed(d);
+ R.innerHTML='<span style="color:#FDA4AF">RISK $'+act.toFixed(2)+(pct!=null?' ('+pct.toFixed(2)+'%)':'')+'</span><span style="color:#67E8F9">SL DIST '+dist.toFixed(3)+'</span>'+(rew!=null?'<span style="color:#6EE7B7">TP $'+rew.toFixed(2)+'</span>':'')}
 function update(){
  const b=S.side==='buy',e=num((b?'b':'s')+S.e),s=num((b?'bs':'ss')+S.sl),rr=parseFloat(g('grr').value);
- if(!isFinite(e)||!isFinite(s)||e===s){g('gmeta').innerHTML='';return}
+ if(!isFinite(e)||!isFinite(s)||e===s){g('gmeta').innerHTML='';g('rlot').textContent='—';g('rsub').innerHTML='';return}
  const t=isFinite(rr)&&rr>0?e+(e-s)*rr:null;
- g('gmeta').innerHTML=`<span style="color:#67E8F9">ENTRY ${e.toFixed(3)}</span><span style="color:#FDA4AF">SL ${s.toFixed(3)}</span>`+(t!=null?`<span style="color:#6EE7B7">TP ${t.toFixed(3)}</span>`:'')}
+ g('gmeta').innerHTML=`<span style="color:#67E8F9">ENTRY ${e.toFixed(3)}</span><span style="color:#FDA4AF">SL ${s.toFixed(3)}</span>`+(t!=null?`<span style="color:#6EE7B7">TP ${t.toFixed(3)}</span>`:'');
+ risk(e,s,t)}
 window.chartUpdate=update;
 document.querySelectorAll('.pills[data-k]').forEach(p=>p.addEventListener('click',ev=>{
  const b=ev.target.closest('.pill');if(!b)return;
  p.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');S[p.dataset.k]=b.dataset.v;if(p.dataset.k==='tf')mountChart();update()}));
 g('grr').addEventListener('input',update);
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;document.body.classList.toggle('cv',v);window.setBg&&setBg(!v)},{threshold:.15}).observe(g('chartCard'));
+RID.forEach(i=>g(i).addEventListener('input',()=>{saveRisk();update()}));
 update();
 })();
 </script>
