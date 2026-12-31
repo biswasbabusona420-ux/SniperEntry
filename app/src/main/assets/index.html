@@ -305,7 +305,7 @@ function widget(host,src,cfg,css){host.innerHTML='';
  const inner=document.createElement('div');inner.className='tradingview-widget-container__widget';inner.style.cssText=css;
  w.appendChild(inner);const sc=document.createElement('script');sc.async=true;
  sc.src='https://s3.tradingview.com/external-embedding/'+src;sc.innerHTML=JSON.stringify(cfg);w.appendChild(sc);host.appendChild(w)}
-function mountChart(){widget(g('gchart'),'embed-widget-advanced-chart.js',{autosize:true,symbol:'OANDA:XAUUSD',interval:S.tf,timezone:'Etc/UTC',theme:'dark',style:'1',locale:'en',
+function mountChart(){widget(g('gchart'),'embed-widget-advanced-chart.js',{autosize:true,symbol:'OANDA:XAUUSD',interval:S.tf,timezone:'Asia/Kolkata',theme:'dark',style:'1',locale:'en',
  backgroundColor:'#12093A',gridColor:'rgba(167,139,250,0.16)',allow_symbol_change:false,hide_side_toolbar:true,hide_top_toolbar:true,
  hide_legend:false,hide_volume:true,withdateranges:false,save_image:false,calendar:false,details:false,hotlist:false,studies:[],support_host:'https://www.tradingview.com'},'height:100%;width:100%')}
 mountChart();
@@ -330,7 +330,9 @@ function risk(e,s,t){
 function update(){
  const b=S.side==='buy',e=num((b?'b':'s')+S.e),s=num((b?'bs':'ss')+S.sl),rr=parseFloat(g('grr').value);
  if(!isFinite(e)||!isFinite(s)||e===s){g('gmeta').innerHTML='';g('rlot').textContent='—';g('rsub').innerHTML='';return}
- const t=isFinite(rr)&&rr>0?e+(e-s)*rr:null;
+ if(b?s>=e:s<=e){g('gmeta').innerHTML='<span style="color:#FDA4AF">SL is on the wrong side of this entry. Choose another SL or a wider SL factor.</span>';g('rlot').textContent='—';g('rsub').innerHTML='';return}
+ const dist=Math.abs(e-s);
+ const t=isFinite(rr)&&rr>0?(b?e+dist*rr:e-dist*rr):null;
  g('gmeta').innerHTML=`<span style="color:#67E8F9">ENTRY ${e.toFixed(3)}</span><span style="color:#FDA4AF">SL ${s.toFixed(3)}</span>`+(t!=null?`<span style="color:#6EE7B7">TP ${t.toFixed(3)}</span>`:'');
  risk(e,s,t)}
 window.chartUpdate=update;
