@@ -34,7 +34,7 @@ button,input{font:inherit;color:inherit;border:0;background:none}
  border:1px solid transparent;
  box-shadow:0 20px 50px -20px rgba(0,0,0,.8),0 0 40px -16px rgba(124,58,237,.8),inset 0 1px 0 rgba(255,255,255,.1);
  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;opacity:0;transform:translateY(24px);animation:cardin .8s cubic-bezier(.2,.8,.2,1) forwards}
-.card:nth-child(1){animation-delay:.9s}.card:nth-child(2){animation-delay:1.05s}.card:nth-child(3){animation-delay:1.2s}.card:nth-child(4){animation-delay:1.35s}.card:nth-child(5){animation-delay:1.5s}
+.card:nth-child(1){animation-delay:.9s}.card:nth-child(2){animation-delay:1.05s}.card:nth-child(3){animation-delay:1.2s}.card:nth-child(4){animation-delay:1.35s}.card:nth-child(5){animation-delay:1.5s}.card:nth-child(6){animation-delay:1.65s}
 @keyframes cardin{to{opacity:1;transform:none}}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
  background:conic-gradient(from 0deg,rgba(34,211,238,.7),rgba(167,139,250,.15),rgba(244,114,182,.7),rgba(251,191,36,.15),rgba(34,211,238,.7));
@@ -132,6 +132,18 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22D3EE,#F472B6);animation:load .9s ease-out forwards}
 @keyframes load{to{width:100%}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.card{opacity:1;transform:none}}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g2 label,.g3 label{margin:0;font-size:10px;letter-spacing:.12em}
+.inp.s{padding:12px;font-size:14px;margin-top:6px}
+.seg{display:grid;gap:8px;margin:8px 0 14px}
+.seg.c4{grid-template-columns:repeat(4,1fr)}.seg.c3{grid-template-columns:repeat(3,1fr)}
+.xp{padding:11px 0;border-radius:14px;background:rgba(4,2,16,.7);border:1px solid rgba(255,255,255,.1);text-align:center;font-size:12px;font-weight:700;color:#CBD5E1}
+.xp.on{background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(167,139,250,.2));border-color:var(--cy);color:#fff}
+.sub{font-size:10px;font-weight:700;letter-spacing:.2em;color:#94A3B8;margin:14px 0 6px}
+.bad{color:#FDA4AF;font-size:12px;margin-top:8px;line-height:1.5}
+.good{color:#6EE7B7;font-size:12px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -172,6 +184,32 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 <section class="card">
  <h2 class="h2"><b>03</b><span>MODEL INFORMATION</span></h2>
  <div id="info"></div>
+</section>
+
+<section class="card" id="trade">
+ <h2 class="h2"><b>04</b><span>TRADE SETUP</span></h2>
+ <div class="sub">ENTRY</div>
+ <div class="seg c4" id="xe"><button class="xp on" data-v="b1">BUY 1</button><button class="xp" data-v="b2">BUY 2</button><button class="xp" data-v="s1">SELL 1</button><button class="xp" data-v="s2">SELL 2</button></div>
+ <div class="sub">STOP LOSS</div>
+ <div class="seg c3" id="xs"><button class="xp on" data-v="auto">AUTO PAIR</button><button class="xp" data-v="1">SL 1</button><button class="xp" data-v="2">SL 2</button></div>
+ <div class="g2">
+  <label>RISK $<input id="xr" class="inp s" type="number" step="any" inputmode="decimal"></label>
+  <label>TARGET R:R (1:x)<input id="xrr" class="inp s" type="number" step="any" inputmode="decimal"></label>
+  <label>SPREAD (price)<input id="xsp" class="inp s" type="number" step="any" inputmode="decimal"></label>
+  <label>COMMISSION $/LOT<input id="xcm" class="inp s" type="number" step="any" inputmode="decimal"></label>
+ </div>
+ <div class="g3" style="margin-top:10px">
+  <label>MIN LOT<input id="xmin" class="inp s" type="number" step="any" inputmode="decimal"></label>
+  <label>LOT STEP<input id="xst" class="inp s" type="number" step="any" inputmode="decimal"></label>
+  <label>MAX LOT<input id="xmax" class="inp s" type="number" step="any" inputmode="decimal"></label>
+ </div>
+ <div class="g3" style="margin-top:10px">
+  <label>CONTRACT<input id="xcs" class="inp s" type="number" step="any" inputmode="decimal"></label>
+  <label>MAX DAILY LOSS $<input id="xdl" class="inp s" type="number" step="any" inputmode="decimal"></label>
+  <label>LOSS TODAY $<input id="xlt" class="inp s" type="number" step="any" inputmode="decimal"></label>
+ </div>
+ <div id="xo" style="margin-top:16px"></div>
+ <div class="btns" style="margin-top:12px"><button id="xcp" class="xp" style="flex:1;padding:14px">COPY SETUP</button></div>
 </section>
 
 <footer><p>DISCIPLINE • PATIENCE • CONSISTENCY</p><p>SNIPER ENTRY • Personal calculator</p></footer>
@@ -223,6 +261,7 @@ document.addEventListener('click',async e=>{
 
 const s=store.get();$('h').value=s.h||'';$('l').value=s.l||'';f=s.f||0.236;mark();if(s.h&&s.l)calc();
 </script>
+
 <script>
 (()=>{const c=$('bg'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let t=0,P=[];
@@ -239,6 +278,67 @@ function draw(){const W=innerWidth,H=innerHeight;x.clearRect(0,0,W,H);
  x.globalAlpha=1}
 function loop(){t+=.5;draw();requestAnimationFrame(loop)}
 still?draw():loop()})();
+</script>
+
+<script>
+(()=>{
+const g=id=>document.getElementById(id);
+const def={xr:15,xrr:2,xsp:0.15,xcm:0,xmin:0.01,xst:0.01,xmax:50,xcs:100,xdl:45,xlt:0};
+const ids=Object.keys(def);
+let saved={};try{saved=JSON.parse(localStorage.getItem('sniper2'))||{}}catch(e){}
+ids.forEach(i=>g(i).value=saved[i]!==undefined?saved[i]:def[i]);
+let sel=saved.sel||'b1',slm=saved.slm||'auto',txt='';
+function save(){try{const o={sel,slm};ids.forEach(i=>o[i]=g(i).value);localStorage.setItem('sniper2',JSON.stringify(o))}catch(e){}}
+function marks(){
+ g('xe').querySelectorAll('.xp').forEach(b=>b.classList.toggle('on',b.dataset.v===sel));
+ g('xs').querySelectorAll('.xp').forEach(b=>b.classList.toggle('on',b.dataset.v===slm));
+}
+const n=id=>parseFloat(g(id).textContent);
+const v=id=>parseFloat(g(id).value);
+const f3=x=>x.toFixed(3);
+function run(){
+ marks();save();
+ const o=g('xo');
+ const buy=sel[0]==='b';
+ const slKey=(buy?'bs':'ss')+(slm==='auto'?sel[1]:slm);
+ const E=n(sel),S=n(slKey);
+ if(!isFinite(E)||!isFinite(S)){o.innerHTML='<div class="bad">Calculate levels first (enter H and L, then CALCULATE).</div>';txt='';return}
+ const sp=v('xsp')||0,cm=v('xcm')||0,cs=v('xcs')||100,risk=v('xr')||0,rr=v('xrr')||0;
+ const minl=v('xmin')||0,st=v('xst')||0.01,maxl=v('xmax')||Infinity;
+ const d=Math.abs(E-S),eff=d+sp,per=eff*cs+cm;
+ const msgs=[];let ok=true;
+ if(buy?S>=E:S<=E){ok=false;msgs.push('SL is on the wrong side of entry. Trade blocked. Use AUTO PAIR or a wider SL factor.')}
+ if(per<=0||risk<=0){ok=false;msgs.push('Enter a risk amount above 0.')}
+ let lot=per>0?+(Math.floor(risk/per/st+1e-9)*st).toFixed(4):0;
+ if(lot>maxl){lot=maxl;msgs.push('Lot capped at max '+maxl+'.')}
+ if(ok&&lot<minl){ok=false;msgs.push('Lot is below the broker minimum '+minl+'. Risk is too small for this SL distance.')}
+ const real=lot*per,tpd=d*rr;
+ const tp=buy?E+tpd+sp:E-tpd-sp;
+ const be=buy?E+sp+cm/cs:E-sp-cm/cs;
+ const net=tpd*lot*cs-cm*lot,nrr=real>0?net/real:0;
+ const left=(v('xdl')||0)-(v('xlt')||0);
+ let day='';
+ if(v('xdl')>0){
+  if(left<real||left<=0){day='<div class="bad">Daily loss limit reached or too close (remaining $'+left.toFixed(2)+'). Stop trading for today.</div>'}
+  else{day='<div class="good">Daily risk left: $'+left.toFixed(2)+' (about '+Math.floor(left/Math.max(real,0.01))+' more trades at this risk)</div>'}
+ }
+ const label=(buy?'BUY ':'SELL ')+sel[1]+' / SL '+slKey.slice(-1);
+ const R=[['Setup',label],['Entry',f3(E)],['Stop loss',f3(S)],['Take profit',f3(tp)],['SL distance',f3(d)],['Effective SL (+spread)',f3(eff)],
+  ['Lot size',ok?lot.toFixed(2):'—'],['Real risk',ok?'$'+real.toFixed(2):'—'],['Break-even price',f3(be)],['Net profit at TP',ok?'$'+net.toFixed(2):'—'],['Net R:R',ok?'1 : '+nrr.toFixed(2):'—']];
+ o.innerHTML=R.map(r=>'<div class="irow"><span>'+r[0]+'</span><span class="out">'+r[1]+'</span></div>').join('')+msgs.map(m=>'<div class="bad">⚠ '+m+'</div>').join('')+day;
+ txt=ok?label+'\nEntry '+f3(E)+'\nSL '+f3(S)+'\nTP '+f3(tp)+'\nLot '+lot.toFixed(2)+'\nRisk $'+real.toFixed(2)+'\nSpread '+sp+' | Comm $'+cm+'/lot\nBreak-even '+f3(be)+'\nNet R:R 1:'+nrr.toFixed(2):'';
+}
+g('xe').onclick=e=>{const b=e.target.closest('.xp');if(!b)return;sel=b.dataset.v;run()};
+g('xs').onclick=e=>{const b=e.target.closest('.xp');if(!b)return;slm=b.dataset.v;run()};
+ids.forEach(i=>g(i).oninput=run);
+g('xcp').onclick=async()=>{
+ if(!txt)return toast('Nothing valid to copy');
+ let ok;try{await navigator.clipboard.writeText(txt);ok=true}catch(x){ok=fallback(txt)}
+ toast(ok?'Setup copied':'Copy failed')};
+const mo=new MutationObserver(run);
+['buy','sell'].forEach(i=>mo.observe(g(i),{subtree:true,childList:true,characterData:true}));
+run();
+})();
 </script>
 </body>
 </html>
