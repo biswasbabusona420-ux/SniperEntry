@@ -8,26 +8,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
- footer .by{margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.2em;color:#FDE68A;text-shadow:0 0 14px rgba(251,191,36,.6)}
+ footer .by{margin-top:12px;font-family:'Space Grotesk';font-size:14px;font-weight:700;letter-spacing:.16em;background:linear-gradient(90deg,#22D3EE,#A78BFA,#F472B6,#FBBF24,#22D3EE);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 4s linear infinite;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--cy:#22D3EE;--vi:#A78BFA;--pk:#F472B6;--am:#FBBF24;--em:#34D399;--ro:#FB7185;color-scheme:dark}
 html{scroll-behavior:smooth}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#04020C;color:#F1F5F9;min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 button,input{font:inherit;color:inherit;border:0;background:none}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-.mesh{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#04020C}
-.mesh::before{content:"";position:absolute;inset:-25%;background:
- radial-gradient(60vmax 60vmax at 20% 15%,rgba(124,58,237,.55),transparent 60%),
- radial-gradient(55vmax 55vmax at 85% 40%,rgba(6,182,212,.4),transparent 60%),
- radial-gradient(60vmax 60vmax at 15% 90%,rgba(219,39,119,.4),transparent 60%);animation:meshmove 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes meshmove{to{transform:translate3d(6%,5%,0) scale(1.08)}}
-.grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
- background-image:linear-gradient(rgba(167,139,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.07) 1px,transparent 1px);
- background-size:38px 38px;-webkit-mask-image:radial-gradient(circle at 50% 25%,#000,transparent 78%);mask-image:radial-gradient(circle at 50% 25%,#000,transparent 78%)}
-.beam{position:fixed;left:0;right:0;top:0;height:140px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(34,211,238,.08),transparent);animation:scan 9s linear infinite;will-change:transform}
-@keyframes scan{from{transform:translate3d(0,-160px,0)}to{transform:translate3d(0,100vh,0)}}
+#bg{position:fixed;left:0;top:0;z-index:-2;will-change:transform;pointer-events:none}
+@keyframes d1{to{transform:translate3d(14vmax,10vmax,0) scale(1.12)}}
+@keyframes d2{to{transform:translate3d(-16vmax,12vmax,0) scale(1.1)}}
+@keyframes d3{to{transform:translate3d(12vmax,-14vmax,0) scale(1.15)}}
+@keyframes d4{to{transform:translate3d(-10vmax,-8vmax,0) scale(1.2)}}
+.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;background:radial-gradient(130% 80% at 50% -12%,#1B1150 0,#08051C 55%,#04020C 100%)}
+.aurora i{position:absolute;border-radius:50%;will-change:transform}
+.o1{width:95vmax;height:95vmax;left:-40vmax;top:-45vmax;background:radial-gradient(circle,rgba(124,58,237,.6),transparent 64%);animation:d1 26s ease-in-out infinite alternate}
+.o2{width:85vmax;height:85vmax;right:-45vmax;top:4vh;background:radial-gradient(circle,rgba(34,211,238,.4),transparent 64%);animation:d2 32s ease-in-out infinite alternate}
+.o3{width:90vmax;height:90vmax;left:-35vmax;bottom:-50vmax;background:radial-gradient(circle,rgba(236,72,153,.4),transparent 64%);animation:d3 30s ease-in-out infinite alternate}
+.o4{width:65vmax;height:65vmax;right:-25vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(59,130,246,.34),transparent 64%);animation:d4 36s ease-in-out infinite alternate}
 .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
-body.cv .mesh::before,body.cv .beam,body.cv .ticker div,body.cv .logo .ring,body.cv .grad,body.cv #calc{animation-play-state:paused}
 
 .wrap{position:relative;z-index:1;max-width:470px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:16px}
 .card{position:relative;border-radius:26px;padding:22px;
@@ -44,10 +42,9 @@ body.cv .mesh::before,body.cv .beam,body.cv .ticker div,body.cv .logo .ring,body
 
 .eyebrow{font-family:'Space Grotesk';font-size:10px;font-weight:700;letter-spacing:.32em;color:var(--cy);display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .eyebrow i{width:26px;height:1px;background:linear-gradient(90deg,var(--cy),transparent)}
-.title{font-family:'Space Grotesk';font-weight:700;font-size:40px;line-height:1;letter-spacing:.02em;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}
-.title .w1 span{display:inline-block;opacity:0;transform:translateY(24px) rotateX(-70deg);animation:letter .7s cubic-bezier(.2,.9,.2,1) forwards;text-shadow:0 0 26px rgba(167,139,250,.7)}
+.title{font-family:'Space Grotesk';font-weight:700;font-size:clamp(22px,7.4vw,32px);line-height:1.1;letter-spacing:.06em;white-space:nowrap;display:block;min-width:0}
 @keyframes letter{to{opacity:1;transform:none}}
-.grad{background:linear-gradient(90deg,#22D3EE,#A78BFA,#F472B6,#FBBF24,#22D3EE);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+.grad{background:linear-gradient(90deg,#22D3EE,#A78BFA,#F472B6,#FBBF24,#22D3EE);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 10s linear infinite}
 @keyframes flow{to{background-position:300% 0}}
 .tag{font-size:11px;letter-spacing:.3em;color:#94A3B8;margin-top:12px;font-weight:600}
 .h2{font-family:'Space Grotesk';font-size:14px;font-weight:700;letter-spacing:.22em;display:flex;align-items:center;gap:10px;margin-bottom:16px}
@@ -56,14 +53,17 @@ body.cv .mesh::before,body.cv .beam,body.cv .ticker div,body.cv .logo .ring,body
 .h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(167,139,250,.5),transparent)}
 
 .hrow{display:flex;justify-content:space-between;align-items:center}
-.logo{position:relative;width:62px;height:62px;flex:none}
-.logo .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#22D3EE,#A78BFA,#F472B6,#FBBF24,#22D3EE);animation:spin 5s linear infinite;-webkit-mask:radial-gradient(circle,transparent 56%,#000 58%);mask:radial-gradient(circle,transparent 56%,#000 58%)}
-.logo .ring.r2{inset:9px;animation-direction:reverse;animation-duration:3.4s;opacity:.7}
-.logo::after{content:"";position:absolute;inset:25px;border-radius:50%;background:var(--am);box-shadow:0 0 18px var(--am);animation:pulse 2s ease-in-out infinite}
+.logo{width:62px;height:62px;flex:none}
+.lg{width:100%;height:100%;display:block;shape-rendering:geometricPrecision}
+.lg g,.lg .core{transform-box:fill-box;transform-origin:center}
+.lg .sp1{animation:spin 5s linear infinite}
+.lg .sp2{animation:spin 3.4s linear infinite reverse}
+.lg .core{animation:corep 2.4s ease-in-out infinite}
+@keyframes corep{50%{transform:scale(.9)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{transform:scale(.55);opacity:.6}}
 .ticker{border-radius:0 0 26px 26px;margin:16px -22px -22px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);overflow:hidden;white-space:nowrap;background:rgba(0,0,0,.25)}
-.ticker div{display:inline-block;padding-left:100%;animation:tick 22s linear infinite;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.22em;color:#FDE68A}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 36s linear infinite;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.22em;color:#FDE68A}
 .ticker em{font-style:normal;color:var(--em);margin:0 10px}
 @keyframes tick{to{transform:translateX(-100%)}}
 
@@ -79,7 +79,7 @@ label{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;color:#94
 .err.show{display:block}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .btns{display:flex;gap:12px}
-#calc{flex:1;padding:16px;border-radius:16px;font-family:'Space Grotesk';font-weight:700;font-size:13px;letter-spacing:.22em;color:#07120D;background:linear-gradient(90deg,#34D399,#22D3EE,#A78BFA,#34D399);background-size:300% 100%;animation:flow 5s linear infinite;box-shadow:0 10px 30px -8px rgba(34,211,238,.7)}
+#calc{flex:1;padding:16px;border-radius:16px;font-family:'Space Grotesk';font-weight:700;font-size:13px;letter-spacing:.22em;color:#07120D;background:linear-gradient(90deg,#34D399,#22D3EE,#A78BFA,#34D399);background-size:300% 100%;box-shadow:0 10px 30px -8px rgba(34,211,238,.7)}
 #reset{padding:0 20px;border-radius:16px;font-size:12px;font-weight:700;letter-spacing:.15em;color:#CBD5E1;background:rgba(30,41,59,.7);border:1px solid rgba(255,255,255,.12)}
 button{position:relative;overflow:hidden;cursor:pointer;transition:transform .15s,filter .2s}
 button:active{transform:scale(.95)}
@@ -95,20 +95,20 @@ button:active{transform:scale(.95)}
 .pill.active{background:linear-gradient(135deg,rgba(251,191,36,.28),rgba(244,114,182,.2));border-color:var(--am);color:#FDE68A;box-shadow:0 0 22px -4px var(--am)}
 .note{font-size:10.5px;color:#64748B;margin-top:14px;line-height:1.6}
 
-.side{border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.side{border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
 .side:last-child{margin-bottom:0}
 .side.buy{background:linear-gradient(160deg,rgba(6,78,59,.28),rgba(2,20,16,.4));border:1px solid rgba(52,211,153,.28)}
 .side.sell{background:linear-gradient(160deg,rgba(136,19,55,.28),rgba(30,6,14,.4));border:1px solid rgba(251,113,133,.28)}
-.sh{font-family:'Space Grotesk';font-size:12px;font-weight:700;letter-spacing:.24em;padding:2px 4px 4px;display:flex;align-items:center;gap:8px}
+.sh{font-family:'Space Grotesk';font-size:11px;font-weight:700;letter-spacing:.2em;padding:2px 4px 2px;display:flex;align-items:center;gap:8px}
 .buy .sh{color:var(--em)}.sell .sh{color:var(--ro)}
 .sh::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;animation:pulse 2s infinite}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;border-radius:14px;background:rgba(7,11,20,.75);border:1px solid rgba(255,255,255,.06)}
-.row .n{font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:12px;background:rgba(7,11,20,.75);border:1px solid rgba(255,255,255,.06)}
+.row .n{font-size:13px;font-weight:800;letter-spacing:.06em}
 .row .n small{font-size:10px;font-weight:500;color:#94A3B8;margin-left:4px}
 .row .f{font-family:'JetBrains Mono';font-size:10px;color:#64748B;margin-top:3px}
 .rt{display:flex;align-items:center;gap:10px}
 .out{font-family:'JetBrains Mono';font-weight:700;font-size:15px;text-shadow:0 0 14px currentColor;font-variant-numeric:tabular-nums}
-.copy{width:34px;height:34px;border-radius:11px;background:rgba(51,65,85,.6);border:1px solid rgba(255,255,255,.08);color:#94A3B8;font-size:14px}
+.copy{width:30px;height:30px;border-radius:10px;background:rgba(51,65,85,.6);border:1px solid rgba(255,255,255,.08);color:#94A3B8;font-size:14px}
 .copy:hover{color:#fff;border-color:var(--cy)}
 .c-b1{color:#6EE7B7}.c-b2{color:#A7F3D0}.c-s1{color:#FDA4AF}.c-s2{color:#FECDD3}.c-sl1{color:#FCD34D}.c-sl2{color:#FDBA74}
 
@@ -118,7 +118,7 @@ button:active{transform:scale(.95)}
 .irow .out{font-size:12.5px}
 
 footer{text-align:center;padding:6px 0 4px}
-footer p:first-child{font-family:'Space Grotesk';font-size:11px;font-weight:700;letter-spacing:.28em;background:linear-gradient(90deg,var(--am),var(--pk),var(--am));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+footer p:first-child{font-family:'Space Grotesk';font-size:11px;font-weight:700;letter-spacing:.28em;background:linear-gradient(90deg,var(--am),var(--pk),var(--am));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 
 #toast{position:fixed;bottom:0;left:50%;transform:translate(-50%,40px);margin-bottom:max(28px,env(safe-area-inset-bottom));padding:11px 18px;border-radius:999px;white-space:nowrap;font-size:12px;font-weight:600;color:#6EE7B7;background:rgba(2,6,23,.92);border:1px solid rgba(52,211,153,.4);box-shadow:0 10px 30px -6px rgba(52,211,153,.4);opacity:0;pointer-events:none;transition:.35s;z-index:50}
@@ -126,8 +126,7 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 
 #splash{position:fixed;inset:0;z-index:99;background:#04020C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s,visibility .7s}
 #splash.hide{opacity:0;visibility:hidden}
-#splash .logo{width:96px;height:96px}
-#splash .logo::after{inset:38px}
+#splash .logo{width:104px;height:104px}
 #splash p{font-family:'Space Grotesk';font-weight:700;letter-spacing:.5em;font-size:13px;color:#C4B5FD;padding-left:.5em}
 .bar{width:140px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22D3EE,#F472B6);animation:load .9s ease-out forwards}
@@ -150,25 +149,31 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 .gmeta span{font-family:'JetBrains Mono';font-size:11px;font-weight:700;padding:6px 10px;border-radius:10px;background:rgba(4,2,16,.7);border:1px solid rgba(255,255,255,.08)}
 .rbox{margin-top:16px;padding:16px;border-radius:18px;text-align:center;background:rgba(4,2,16,.7);border:1px solid rgba(251,191,36,.35);box-shadow:0 0 24px -8px rgba(251,191,36,.6)}
 .rl{font-size:10px;letter-spacing:.24em;color:#94A3B8;font-weight:700;margin-bottom:6px}
+.hid{display:none}
 </style>
 </head>
 <body>
-<div id="splash"><div class="logo"><div class="ring"></div><div class="ring r2"></div></div><p>SNIPER ENTRY</p><div class="bar"><i></i></div></div>
-<div class="mesh"></div><div class="grid"></div><canvas id="bg" aria-hidden="true"></canvas><div class="beam"></div><div class="vignette"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".35" stop-color="#A78BFA"/><stop offset=".7" stop-color="#F472B6"/><stop offset="1" stop-color="#FBBF24"/></linearGradient><radialGradient id="lgB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6D28D9"/><stop offset=".62" stop-color="#1E3A8A"/><stop offset="1" stop-color="#0E7490"/></radialGradient><radialGradient id="lgC" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#FEF3C7"/><stop offset=".5" stop-color="#FBBF24"/><stop offset="1" stop-color="#F472B6"/></radialGradient></defs></svg>
+<div id="splash"><div class="logo"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#lgB)"/><g class="sp1"><circle cx="50" cy="50" r="44" fill="none" stroke="url(#lgA)" stroke-width="5" stroke-dasharray="190 86" stroke-linecap="round"/></g><g class="sp2"><circle cx="50" cy="50" r="33" fill="none" stroke="url(#lgA)" stroke-width="3.5" stroke-dasharray="110 98" stroke-linecap="round" opacity=".85"/></g><circle class="core" cx="50" cy="50" r="19" fill="url(#lgC)"/></svg></div><p>SNIPER ENTRY</p><div class="bar"><i></i></div></div>
+<div class="aurora"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div><canvas id="bg" aria-hidden="true"></canvas><div class="vignette"></div>
 
 <main class="wrap">
 <header class="card">
  <div class="eyebrow"><i></i>QUANTITATIVE TRADING CALCULATOR</div>
  <div class="hrow">
-  <h1 class="title"><span class="w1" id="w1"></span><span class="grad">ENTRY</span></h1>
-  <div class="logo" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div></div>
+  <h1 class="title grad">SNIPER ENTRY</h1>
+  <div class="logo" aria-hidden="true"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#lgB)"/><g class="sp1"><circle cx="50" cy="50" r="44" fill="none" stroke="url(#lgA)" stroke-width="5" stroke-dasharray="190 86" stroke-linecap="round"/></g><g class="sp2"><circle cx="50" cy="50" r="33" fill="none" stroke="url(#lgA)" stroke-width="3.5" stroke-dasharray="110 98" stroke-linecap="round" opacity=".85"/></g><circle class="core" cx="50" cy="50" r="19" fill="url(#lgC)"/></svg></div>
  </div>
  <p class="tag">SMART QUANTITATIVE ENTRY MODEL</p>
  <div class="ticker"><div>PRECISION <em>◆</em> DISCIPLINE <em>◆</em> PATIENCE <em>◆</em> CONSISTENCY <em>◆</em> PRECISION <em>◆</em> DISCIPLINE <em>◆</em> PATIENCE <em>◆</em> CONSISTENCY</div></div>
 </header>
 
-<section class="card">
- <h2 class="h2"><b>01</b><span>INPUT DATA</span></h2>
+<section class="card" id="chartCard">
+ <h2 class="h2"><b>01</b><span>LIVE CHART · XAUUSD</span></h2>
+ <div class="gl" style="margin-top:0">TIMEFRAME</div>
+ <div class="pills p2" data-k="tf" style="margin-bottom:12px"><button class="pill active" data-v="1"><div class="v">1 MIN</div></button><button class="pill" data-v="5"><div class="v">5 MIN</div></button></div>
+ <div class="cbox"><div class="cin"><span class="live">LIVE · XAUUSD</span><span id="gcd" class="cd">CLOSES IN --:--</span><div id="gchart"></div></div></div>
+ <div class="gl">READ THE CHART, THEN ENTER HIGH &amp; LOW</div>
  <label>HIGH PRICE (H)<div class="field hi"><i>▲</i><input id="h" class="inp" type="number" step="any" inputmode="decimal" placeholder="e.g. 3595.890"></div></label>
  <label>LOW PRICE (L)<div class="field lo"><i>▼</i><input id="l" class="inp" type="number" step="any" inputmode="decimal" placeholder="e.g. 3594.569"></div></label>
  <p id="err" class="err" role="alert"></p>
@@ -178,26 +183,18 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 <section class="card">
  <h2 class="h3">SL FACTOR GUIDE (SUGGESTED)</h2>
  <div id="pills" class="pills"></div>
- <p class="note">Default uses 0.236 for SL 1 and 0.618 for SL 2. Tap a factor to change SL 1.</p>
+ <p class="note">Tap a factor to change SL1.</p>
 </section>
 
 <section class="card">
- <h2 class="h2"><b>02</b><span>ENTRY LEVELS</span></h2>
- <div id="buy" class="side buy"><div class="sh">BUY SIDE</div></div>
- <div id="sell" class="side sell"><div class="sh">SELL SIDE</div></div>
+ <h2 class="h2"><b>02</b><span>BUY &amp; SELL</span></h2>
+ <div id="buy" class="side buy"><div class="sh">BUY</div></div>
+ <div id="sell" class="side sell"><div class="sh">SELL</div></div>
 </section>
 
 <section class="card">
- <h2 class="h2"><b>03</b><span>MODEL INFORMATION</span></h2>
- <div id="info"></div>
-</section>
-
-<section class="card" id="chartCard">
- <h2 class="h2"><b>04</b><span>LIVE CHART · XAUUSD</span></h2>
- <div class="gl" style="margin-top:0">TIMEFRAME</div>
- <div class="pills p2" data-k="tf" style="margin-bottom:12px"><button class="pill active" data-v="1"><div class="v">1 MIN</div></button><button class="pill" data-v="5"><div class="v">5 MIN</div></button></div>
- <div class="cbox"><div class="cin"><span class="live">LIVE · XAUUSD</span><span id="gcd" class="cd">CLOSES IN --:--</span><div id="gchart"></div></div></div>
- <div class="gl">SIDE</div>
+ <h2 class="h2"><b>03</b><span>TRADE SETUP</span></h2>
+ <div class="gl" style="margin-top:0">SIDE</div>
  <div class="pills p2" data-k="side"><button class="pill active" data-v="buy"><div class="v">BUY</div></button><button class="pill" data-v="sell"><div class="v">SELL</div></button></div>
  <div class="gl">ENTRY</div>
  <div class="pills p2" data-k="e"><button class="pill active" data-v="1"><div class="v">ENTRY 1</div></button><button class="pill" data-v="2"><div class="v">ENTRY 2</div></button></div>
@@ -205,17 +202,22 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
  <div class="pills p2" data-k="sl"><button class="pill active" data-v="1"><div class="v">SL 1</div></button><button class="pill" data-v="2"><div class="v">SL 2</div></button></div>
  <label style="margin-top:14px">TAKE PROFIT RATIO (1 : X)<div class="field hi"><i>1:</i><input id="grr" class="inp" type="number" step="any" min="0" inputmode="decimal" value="8"></div></label>
  <div id="gmeta" class="gmeta"></div>
- <p class="note">Use the live chart above to read the market price, then enter your High and Low in the calculator. Your Entry, SL and TP appear here. Pick 1 or 5 minute candles above the chart.</p>
+ <p class="note">Pick side, entry and SL to see your TP and lot size.</p>
+</section>
+
+<section class="card hid">
+ <h2 class="h2"><b>03</b><span>MODEL INFORMATION</span></h2>
+ <div id="info"></div>
 </section>
 
 <section class="card">
- <h2 class="h2"><b>05</b><span>ACCOUNT &amp; RISK</span></h2>
+ <h2 class="h2"><b>04</b><span>ACCOUNT &amp; RISK</span></h2>
  <label>ACCOUNT BALANCE ($)<div class="field hi"><i>$</i><input id="rbal" class="inp" type="number" step="any" inputmode="decimal" value="10000"></div></label>
  <label>RISK PER TRADE ($)<div class="field lo"><i>$</i><input id="rrisk" class="inp" type="number" step="any" inputmode="decimal" value="200"></div></label>
  <label>$ PER 1.00 PRICE MOVE / 1 LOT<div class="field hi"><i>$</i><input id="rpv" class="inp" type="number" step="any" inputmode="decimal" value="100"></div></label>
  <label>LOT STEP<div class="field hi"><i>#</i><input id="rstep" class="inp" type="number" step="any" inputmode="decimal" value="0.01"></div></label>
  <div class="rbox"><div class="rl">LOT SIZE</div><div id="rlot" class="out c-sl1" style="font-size:32px">—</div><div id="rsub" class="gmeta" style="justify-content:center"></div></div>
- <p class="note">Uses the side, entry and SL selected in the chart card above. Lot = Risk $ ÷ (|Entry − SL| × $ per 1.00 move), rounded down to the lot step.</p>
+ <p class="note">Uses the side, entry and SL selected in step 03. Lot = Risk $ ÷ (|Entry − SL| × $ per 1.00 move), rounded down to the lot step.</p>
 </section>
 
 <footer><p>DISCIPLINE • PATIENCE • CONSISTENCY</p><p>SNIPER ENTRY • Personal calculator</p><p class="by">Created by BABUSONA_4X</p></footer>
@@ -225,19 +227,18 @@ footer p+p{font-size:11px;color:#64748B;margin-top:6px}
 <script>
 const $=id=>document.getElementById(id);
 let f=0.236,timer;
-$('w1').innerHTML=[...'SNIPER'].map((c,i)=>`<span style="animation-delay:${1+i*.08}s">${c}</span>`).join('');
 const store={get(){try{return JSON.parse(localStorage.getItem('sniper'))||{}}catch(e){return{}}},set(){try{localStorage.setItem('sniper',JSON.stringify({h:$('h').value,l:$('l').value,f}))}catch(e){}}};
-const rows={buy:[['b1','BUY 1','Smart Entry','PL - (SR × 0.79)','c-b1'],['b2','BUY 2','Reserve Entry','PL - (FR × 1.272)','c-b2'],['bs1','SL 1','for BUY 1','','c-sl1'],['bs2','SL 2','for BUY 2','FL - (FR × 0.618)','c-sl2']],
-sell:[['s1','SELL 1','Smart Entry','PH + (SR × 0.79)','c-s1'],['s2','SELL 2','Reserve Entry','PH + (FR × 1.272)','c-s2'],['ss1','SL 1','for SELL 1','','c-sl1'],['ss2','SL 2','for SELL 2','FH + (FR × 0.618)','c-sl2']]};
-for(const side in rows)for(const [id,name,sub,formula,color] of rows[side]){
-$(side).insertAdjacentHTML('beforeend',`<div class="row"><div><p class="n">${name}<small>(${sub})</small></p><p id="${id}f" class="f">${formula}</p></div><div class="rt"><span id="${id}" class="out ${color}">—</span><button class="copy" data-id="${id}" data-name="${side.toUpperCase()} ${name.startsWith('SL')?name:name.slice(-1)}" aria-label="Copy ${side} ${name}">⧉</button></div></div>`)}
+const rows={buy:[['b1','B1','BUY B1','c-b1'],['b2','B2','BUY B2','c-b2'],['bs1','SL1','BUY SL1','c-sl1'],['bs2','SL2','BUY SL2','c-sl2']],
+sell:[['s1','S1','SELL S1','c-s1'],['s2','S2','SELL S2','c-s2'],['ss1','SL1','SELL SL1','c-sl1'],['ss2','SL2','SELL SL2','c-sl2']]};
+for(const side in rows)for(const [id,name,full,color] of rows[side]){
+$(side).insertAdjacentHTML('beforeend',`<div class="row"><span class="n ${color}">${name}</span><div class="rt"><span id="${id}" class="out ${color}">—</span><button class="copy" data-id="${id}" data-name="${full}" aria-label="Copy ${full}">⧉</button></div></div>`)}
 for(const [id,name] of [['R','Main Range (R)'],['SR','Secondary Range (SR)'],['FR','Failure Range (FR)'],['PL','Projected Low (PL)'],['FL','Failure Projected Low (FL)'],['PH','Projected High (PH)'],['FH','Failure Projected High (FH)']])
 $('info').insertAdjacentHTML('beforeend',`<div class="irow"><span>${name}</span><span id="${id}" class="out">—</span></div>`);
 for(const [v,t] of [[0.236,'Tight'],[0.382,'Normal'],[0.5,'Safe'],[0.618,'Wider']])
 $('pills').insertAdjacentHTML('beforeend',`<button data-f="${v}" class="pill"><div class="v">${v.toFixed(3)}</div><div class="t">${t}</div></button>`);
 
 function clearOut(){document.querySelectorAll('.out').forEach(e=>e.textContent='—');window.chartUpdate&&chartUpdate()}
-function mark(){document.querySelectorAll('#pills .pill').forEach(p=>p.classList.toggle('active',+p.dataset.f===f||+p.dataset.f===0.618));$('bs1f').textContent=`FL - (FR × ${f.toFixed(3)})`;$('ss1f').textContent=`FH + (FR × ${f.toFixed(3)})`}
+function mark(){document.querySelectorAll('#pills .pill').forEach(p=>p.classList.toggle('active',+p.dataset.f===f||+p.dataset.f===0.618))}
 function calc(){
 $('err').classList.remove('show');
 const H=parseFloat($('h').value),L=parseFloat($('l').value);
@@ -271,22 +272,29 @@ addEventListener('load',()=>setTimeout(()=>$('splash').classList.add('hide'),100
 </script>
 <script>
 (()=>{const c=$('bg'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let t=0,P=[],run=!still,last=0;
-function size(){const d=Math.min(devicePixelRatio||1,1.5);c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:24},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,v:Math.random()*.4+.1,h:[190,265,330,45][Math.floor(Math.random()*4)]}))}
-size();addEventListener('resize',()=>{size();draw()});
-function draw(){const W=innerWidth,H=innerHeight;x.clearRect(0,0,W,H);
- x.globalAlpha=.3;
- for(let i=-1;i<W/24+1;i++){const n=i+Math.floor(t/24),y=H*.58+Math.sin(n*.47)*90+Math.sin(n*.17)*130,h=18+Math.abs(Math.sin(n*2.3))*46,X=i*24-t%24,up=Math.sin(n*1.7)>0;
+const N=36,CW=24,PER=N*CW;let anim,tm;
+const U=Array.from({length:N},(_,i)=>Math.abs(Math.sin(i*12.9898+4.1)*43758.5453)%1);
+const dots=Array.from({length:10},(_,i)=>({x:Math.random()*PER,y:Math.random(),r:Math.random()*1.6+.5,h:[190,265,330,45][i%4]}));
+const yAt=(n,H)=>H*.58+Math.sin(2*Math.PI*n*2/N)*90+Math.sin(2*Math.PI*n/N+1)*130;
+function tile(H){
+ x.globalAlpha=.3;x.lineWidth=1.2;
+ for(let i=0;i<N;i++){const y=yAt(i,H),h=18+U[i]*46,X=i*CW,up=U[(i*7+3)%N]>.5;
   x.fillStyle=x.strokeStyle=up?'#34D399':'#FB7185';x.beginPath();x.moveTo(X+6,y-h);x.lineTo(X+6,y+h);x.stroke();x.fillRect(X,y-h/2,12,h)}
  x.globalAlpha=.9;x.lineWidth=2;
- const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#22D3EE');g.addColorStop(.5,'#A78BFA');g.addColorStop(1,'#F472B6');x.strokeStyle=g;x.beginPath();
- for(let i=0;i<=W;i+=10){const n=(i+t)/24,y=H*.58+Math.sin(n*.47)*90+Math.sin(n*.17)*130;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
- for(const p of P){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.globalAlpha=.55;x.fillStyle=`hsl(${p.h} 90% 70%)`;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+ const g=x.createLinearGradient(0,0,PER,0);g.addColorStop(0,'#22D3EE');g.addColorStop(.35,'#A78BFA');g.addColorStop(.7,'#F472B6');g.addColorStop(1,'#22D3EE');
+ x.strokeStyle=g;x.beginPath();
+ for(let px=0;px<=PER;px+=8){const y=yAt((px-6)/CW,H);px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke();
+ for(const p of dots){x.globalAlpha=.55;x.fillStyle=`hsl(${p.h} 90% 70%)`;x.beginPath();x.arc(p.x,p.y*H,p.r,0,6.283);x.fill()}
  x.globalAlpha=1}
-function loop(ts){if(!run)return;if(ts-last>=40){t+=(ts-(last||ts))*.03;last=ts;draw()}requestAnimationFrame(loop)}
-window.setBg=on=>{if(still)return;if(on&&!run){run=true;last=0;requestAnimationFrame(loop)}else if(!on)run=false};
-document.addEventListener('visibilitychange',()=>setBg(!document.hidden&&!document.body.classList.contains('cv')));
-draw();if(run)requestAnimationFrame(loop)})();
+function build(){const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,1.5),tiles=Math.ceil(W/PER)+1;
+ c.width=Math.round(tiles*PER*d);c.height=Math.round(H*d);c.style.width=tiles*PER+'px';c.style.height=H+'px';
+ x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,tiles*PER,H);
+ for(let k=0;k<tiles;k++){x.save();x.translate(k*PER,0);tile(H);x.restore()}
+ if(anim)anim.cancel();
+ if(!still&&c.animate)anim=c.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-PER}px,0,0)`}],{duration:PER/0.025,iterations:Infinity})}
+build();
+addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(build,250)});
+})();
 </script>
 <script>
 (()=>{
@@ -330,7 +338,6 @@ document.querySelectorAll('.pills[data-k]').forEach(p=>p.addEventListener('click
  const b=ev.target.closest('.pill');if(!b)return;
  p.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');S[p.dataset.k]=b.dataset.v;if(p.dataset.k==='tf')mountChart();update()}));
 g('grr').addEventListener('input',update);
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;document.body.classList.toggle('cv',v);window.setBg&&setBg(!v)},{threshold:.15}).observe(g('chartCard'));
 RID.forEach(i=>g(i).addEventListener('input',()=>{saveRisk();update()}));
 update();
 })();
